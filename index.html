@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Conecta CEEMTI </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <h1> Conecta CEEMTI </h1>
+        <div id="usuario-logado" class="usuario-logado oculto">
+            <span id="nome-logado"></span>
+            <button id="botao-sair" class="botao botao-claro">Sair</button>
+        </div>
+    </header>
+    <main>
+        <section id="tela-login" class="caixa login">
+            <h2>Login</h2>
+            <form id="form-login">
+                <label for="cpf">CPF:</label>
+                <input type="text" id="cpf"
+                    maxlength="14"
+                    placeholder="Digite seu CPF"
+                    required>
+
+                <label for="senha">Senha:</label>
+                <input type="password" id="senha"
+                    placeholder="Digite sua senha"
+                    required>
+                <button type="submit" class="botao botao-azul largura-total">
+                    Entrar
+                </button>
+                <p id="mensagem-login" class="mensagem erro"></p>
+            </form>
+        </section>
+        <section id="tela-aluno" class="oculto">
+            <div class="boas-vindas">
+                <h2 id="saudacao-aluno">Olá, aluno!</h2>
+                <p>Aqui estão suas notas e atividades.</p>
+            </div>
+            <section class="bloco">
+                <h3>Notas</h3>
+                <div id="notas-aluno" class="tabela-responsiva"></div>
+            </section>
+            <section class="bloco">
+                <h3>Provas e Trabalhos</h3>
+                <div id="atividades-aluno" class="tabela-responsiva"></div>
+            </section>
+        </section>
+        <section id="tela-professor" class="oculto">
+            <nav class="abas">
+                <button class="aba ativa" data-aba="notas">
+                    Notas
+                </button>
+                <button class="aba" data-aba="turmas">
+                    Turmas
+                </button>
+                <button class="aba" data-aba="atividades">
+                    Provas e Trabalhos
+                </button>
+            </nav>
+            <section id="aba-notas" class="conteudo-aba">
+                <section class="bloco">
+                    <h3>Lançar Notas</h3>
+                    <form id="form-nota" class="formulario-linha">
+                        <div>
+                            <label>Aluno:</label>
+                            <select id="nota-aluno" required></select>
+                        </div>
+                        <div>
+                            <label>Disciplina:</label>
+                            <input id="nota-disciplina"
+                                type="text" required>
+                        </div>
+                        <div>
+                            <label>Avaliação:</label>
+                            <input id="nota-avaliacao"
+                                type="text" required>
+                        </div>
+                        <div>
+                            <label>Nota:</label>
+                            <input id="nota-valor"
+                                type="number"
+                                min="0" max="10"
+                                step="0.1" required>
+                        </div>
+                        <button type="submit" class="botao botao-azul">
+                            Salvar Nota
+                        </button>
+                    </form>
+                    <p id="mensagem-nota"></p>
+                </section>
+                <section class="bloco">
+                    <h3>Notas Cadastradas</h3>
+                    <div id="tabela-notas-professor"
+                        class="tabela-responsiva"></div>
+                </section>
+            </section>
+            <section id="aba-turmas" class="conteudo-aba oculto">
+                <section class="bloco">
+                    <h3>Minhas Turmas</h3>
+                    <label>Selecione uma turma:</label>
+                    <select id="selecionar-turma"></select>
+                </section>
+                <section class="bloco">
+                    <h3>Lista de Alunos</h3>
+                    <div id="lista-alunos-turma"
+                        class="tabela-responsiva"></div>
+                </section>
+            </section>
+            <section id="aba-atividades" class="conteudo-aba oculto">
+                <section class="bloco">
+                    <h3>Adicionar Provas e Trabalhos</h3>
+                    <form id="form-atividade">
+                        <label>Turma:</label>
+                        <select id="atividade-turma" required></select>
+                        <label>Disciplina:</label>
+                        <input id="atividade-disciplina" type="text" required>
+                        <label>Tipo:</label>
+                        <select id="atividade-tipo">
+                            <option>Prova</option>
+                            <option>Trabalho</option>
+                        </select>
+                        <label>Data:</label>
+                        <input id="atividade-data" type="date" required>
+                        <label>Descrição:</label>
+                        <input id="atividade-descricao" type="text">
+                        <button type="submit" class="botao botao-azul">
+                            Adicionar
+                        </button>
+                    </form>
+                    <p id="mensagem-atividade"></p>
+                </section>
+                <section class="bloco">
+                    <h3>Atividades Cadastradas</h3>
+                    <div id="tabela-atividades-professor"
+                        class="tabela-responsiva"></div>
+                </section>
+            </section>
+        </section>
+    </main>
+    <footer>
+        Conecta CEEMTI - Projeto escolar
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
